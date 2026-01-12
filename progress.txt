@@ -1,0 +1,11 @@
+# Ralph Progress Log
+
+## Initial Setup (January 12, 2026)
+- Created sample plugin with Book CPT, Genre taxonomy, Settings, REST API, Meta Box
+- Created PHPUnit test suite with 52 tests across 6 test files
+- All tests pass: 52 tests, 122 assertions
+- wp-env environment configured with WordPress 6.7 and PHP 8.2
+- GitHub Actions workflow configured for CI
+
+## PRD Status
+All work items currently set to passes: false pending Ralph verification.

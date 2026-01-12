@@ -17,5 +17,4 @@ coverage/
 .DS_Store
 
 # Ralph working files
-progress.txt
 worktrees/
