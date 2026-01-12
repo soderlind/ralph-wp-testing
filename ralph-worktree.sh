@@ -13,7 +13,7 @@ WORKTREE_PATH="../${WORKTREE_NAME}"
 BRANCH_NAME="ralph/${WORKTREE_NAME}"
 
 # Ralph configuration
-RALPH_PROMPT="prompts/wordpress-plugin-agent.txt"
+RALPH_PROMPT="prompts/wp-testing-agent.txt"
 RALPH_PRD="plans/prd.json"
 RALPH_PROFILE="dev"
 RALPH_ITERATIONS="${2:-10}"
