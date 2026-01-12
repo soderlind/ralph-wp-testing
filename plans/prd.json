@@ -1,0 +1,109 @@
+[
+	{
+		"category": "testing-setup",
+		"description": "wp-env test environment starts and PHPUnit runs successfully",
+		"steps": [
+			"Run 'npx wp-env start' to start the Docker environment",
+			"Run 'composer install' in sample-plugin directory",
+			"Run 'npx wp-env run tests-cli --env-cwd=wp-content/plugins/sample-plugin vendor/bin/phpunit'",
+			"Verify PHPUnit executes with zero failures"
+		],
+		"passes": false
+	},
+	{
+		"category": "testing",
+		"description": "Book custom post type is registered and fully tested",
+		"steps": [
+			"Create tests/Unit/Test_Book_CPT.php extending WP_UnitTestCase",
+			"Test post_type_exists('book') returns true",
+			"Test CPT supports 'title', 'editor', 'thumbnail', 'excerpt'",
+			"Test post creation via self::factory()->post->create() with post_type 'book'",
+			"Test post meta save and retrieve with update_post_meta() and get_post_meta()",
+			"Run PHPUnit and verify all tests pass"
+		],
+		"passes": false
+	},
+	{
+		"category": "testing",
+		"description": "Genre taxonomy is registered and tested",
+		"steps": [
+			"Create tests/Unit/Test_Genre_Taxonomy.php extending WP_UnitTestCase",
+			"Test taxonomy_exists('genre') returns true",
+			"Test taxonomy is hierarchical (like categories)",
+			"Test taxonomy is associated with 'book' post type",
+			"Test term creation via self::factory()->term->create()",
+			"Test term assignment to a book post",
+			"Run PHPUnit and verify all tests pass"
+		],
+		"passes": false
+	},
+	{
+		"category": "testing",
+		"description": "Settings page registers options and sanitizes input",
+		"steps": [
+			"Create tests/Unit/Test_Settings.php extending WP_UnitTestCase",
+			"Test register_setting() creates 'sample_plugin_options' option",
+			"Test get_option() returns default values when option not set",
+			"Test update_option() persists values correctly",
+			"Test sanitization callback strips HTML tags from text fields",
+			"Test capability check requires 'manage_options' for saving",
+			"Run PHPUnit and verify all tests pass"
+		],
+		"passes": false
+	},
+	{
+		"category": "testing",
+		"description": "REST API endpoint returns books and handles authentication",
+		"steps": [
+			"Create tests/Unit/Test_REST_API.php extending WP_REST_Unit_Test_Case",
+			"Test endpoint is registered at '/sample-plugin/v1/books'",
+			"Test GET request returns list of books",
+			"Test GET request includes correct book data (title, content, meta)",
+			"Test POST request with valid auth creates a new book",
+			"Test POST request without auth returns 401 Unauthorized",
+			"Test POST request without proper capability returns 403 Forbidden",
+			"Run PHPUnit and verify all tests pass"
+		],
+		"passes": false
+	},
+	{
+		"category": "testing",
+		"description": "Meta box saves and retrieves book details correctly",
+		"steps": [
+			"Create tests/Unit/Test_Meta_Box.php extending WP_UnitTestCase",
+			"Test meta box is registered for 'book' post type",
+			"Test meta fields save correctly on post save",
+			"Test nonce verification blocks saves without valid nonce",
+			"Test capability check requires 'edit_post' permission",
+			"Test meta values are sanitized before saving",
+			"Run PHPUnit and verify all tests pass"
+		],
+		"passes": false
+	},
+	{
+		"category": "testing",
+		"description": "Activation and deactivation hooks execute correctly",
+		"steps": [
+			"Create tests/Unit/Test_Activation.php extending WP_UnitTestCase",
+			"Test activation sets default options in database",
+			"Test activation flushes rewrite rules",
+			"Test deactivation cleans up transients",
+			"Test plugin version is stored on activation",
+			"Run PHPUnit and verify all tests pass"
+		],
+		"passes": false
+	},
+	{
+		"category": "ci",
+		"description": "GitHub Actions runs PHPUnit on push with wp-env",
+		"steps": [
+			"Verify .github/workflows/phpunit.yml exists and is valid YAML",
+			"Workflow uses wp-env to run tests in Docker",
+			"Workflow tests on PHP 8.1 and PHP 8.2",
+			"Workflow tests on WordPress 6.6 and 6.7",
+			"Push changes and verify workflow runs successfully",
+			"Verify status checks appear on pull requests"
+		],
+		"passes": false
+	}
+]

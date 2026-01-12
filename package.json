@@ -1,0 +1,20 @@
+{
+	"name": "ralph-wp-testing",
+	"version": "1.0.0",
+	"description": "WordPress automated testing with Ralph",
+	"scripts": {
+		"env:start": "wp-env start",
+		"env:stop": "wp-env stop",
+		"env:destroy": "wp-env destroy",
+		"env:logs": "wp-env logs",
+		"test": "wp-env run tests-cli --env-cwd=wp-content/plugins/sample-plugin vendor/bin/phpunit",
+		"test:watch": "wp-env run tests-cli --env-cwd=wp-content/plugins/sample-plugin vendor/bin/phpunit --testdox",
+		"lint": "wp-env run cli --env-cwd=wp-content/plugins/sample-plugin composer lint"
+	},
+	"devDependencies": {
+		"@wordpress/env": "^10.0.0"
+	},
+	"engines": {
+		"node": ">=18.0.0"
+	}
+}
