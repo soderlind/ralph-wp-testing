@@ -16,7 +16,7 @@ BRANCH_NAME="ralph/${WORKTREE_NAME}"
 RALPH_PROMPT="prompts/wp-testing-agent.txt"
 RALPH_PRD="plans/prd.json"
 RALPH_PROFILE="dev"
-RALPH_ITERATIONS="${2:-10}"
+RALPH_ITERATIONS="${2:-20}"
 
 # Colors for output
 RED='\033[0;31m'

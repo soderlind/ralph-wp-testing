@@ -39,6 +39,11 @@ if [ -f ".wp-env.json" ]; then
     npm run env:stop 2>/dev/null || true
 fi
 
+# Clean up orphaned Docker containers holding ports
+echo -e "${YELLOW}Cleaning up Docker containers...${NC}"
+docker stop $(docker ps -q --filter "name=wordpress" --filter "name=mysql") 2>/dev/null || true
+docker rm $(docker ps -aq --filter "name=wordpress" --filter "name=mysql") 2>/dev/null || true
+
 echo ""
 echo -e "${GREEN}✅ Ralph stopped${NC}"
 
