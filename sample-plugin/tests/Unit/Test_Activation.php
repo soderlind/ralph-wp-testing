@@ -48,9 +48,9 @@ class Test_Activation extends WP_UnitTestCase {
 		$options = get_option( 'sample_plugin_options' );
 
 		$this->assertIsArray( $options );
-		$this->assertTrue( $options['enable_feature'] );
-		$this->assertSame( 10, $options['books_per_page'] );
-		$this->assertTrue( $options['show_author_info'] );
+		$this->assertTrue( $options[ 'enable_feature' ] );
+		$this->assertSame( 10, $options[ 'books_per_page' ] );
+		$this->assertTrue( $options[ 'show_author_info' ] );
 	}
 
 	/**
@@ -82,9 +82,9 @@ class Test_Activation extends WP_UnitTestCase {
 		// Options should be preserved.
 		$options = get_option( 'sample_plugin_options' );
 
-		$this->assertFalse( $options['enable_feature'] );
-		$this->assertSame( 25, $options['books_per_page'] );
-		$this->assertFalse( $options['show_author_info'] );
+		$this->assertFalse( $options[ 'enable_feature' ] );
+		$this->assertSame( 25, $options[ 'books_per_page' ] );
+		$this->assertFalse( $options[ 'show_author_info' ] );
 	}
 
 	/**

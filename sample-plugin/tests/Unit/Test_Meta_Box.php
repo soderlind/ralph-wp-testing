@@ -37,8 +37,8 @@ class Test_Meta_Box extends WP_UnitTestCase {
 		$this->assertArrayHasKey( 'publication_year', $meta_keys );
 		$this->assertArrayHasKey( 'pages', $meta_keys );
 
-		$this->assertSame( '_book_author', $meta_keys['author'] );
-		$this->assertSame( '_book_isbn', $meta_keys['isbn'] );
+		$this->assertSame( '_book_author', $meta_keys[ 'author' ] );
+		$this->assertSame( '_book_isbn', $meta_keys[ 'isbn' ] );
 	}
 
 	/**
@@ -91,7 +91,7 @@ class Test_Meta_Box extends WP_UnitTestCase {
 		);
 
 		// Simulate POST without nonce.
-		$_POST['book_author'] = 'Test Author';
+		$_POST[ 'book_author' ] = 'Test Author';
 
 		// Call save directly.
 		Meta_Box::save_meta_box( $post_id, get_post( $post_id ) );
@@ -100,7 +100,7 @@ class Test_Meta_Box extends WP_UnitTestCase {
 		$this->assertEmpty( get_post_meta( $post_id, '_book_author', true ) );
 
 		// Clean up.
-		unset( $_POST['book_author'] );
+		unset( $_POST[ 'book_author' ] );
 	}
 
 	/**
@@ -116,7 +116,7 @@ class Test_Meta_Box extends WP_UnitTestCase {
 
 		// Simulate POST with invalid nonce.
 		$_POST[ Meta_Box::NONCE_NAME ] = 'invalid_nonce';
-		$_POST['book_author']          = 'Test Author';
+		$_POST[ 'book_author' ]          = 'Test Author';
 
 		Meta_Box::save_meta_box( $post_id, get_post( $post_id ) );
 
@@ -124,7 +124,7 @@ class Test_Meta_Box extends WP_UnitTestCase {
 		$this->assertEmpty( get_post_meta( $post_id, '_book_author', true ) );
 
 		// Clean up.
-		unset( $_POST[ Meta_Box::NONCE_NAME ], $_POST['book_author'] );
+		unset( $_POST[ Meta_Box::NONCE_NAME ], $_POST[ 'book_author' ] );
 	}
 
 	/**
@@ -139,11 +139,11 @@ class Test_Meta_Box extends WP_UnitTestCase {
 		);
 
 		// Simulate valid POST.
-		$_POST[ Meta_Box::NONCE_NAME ]    = wp_create_nonce( Meta_Box::NONCE_ACTION );
-		$_POST['book_author']             = 'Valid Author';
-		$_POST['book_isbn']               = '978-1-234-56789-0';
-		$_POST['book_publication_year']   = '2023';
-		$_POST['book_pages']              = '350';
+		$_POST[ Meta_Box::NONCE_NAME ]  = wp_create_nonce( Meta_Box::NONCE_ACTION );
+		$_POST[ 'book_author' ]           = 'Valid Author';
+		$_POST[ 'book_isbn' ]             = '978-1-234-56789-0';
+		$_POST[ 'book_publication_year' ] = '2023';
+		$_POST[ 'book_pages' ]            = '350';
 
 		Meta_Box::save_meta_box( $post_id, get_post( $post_id ) );
 
@@ -156,10 +156,10 @@ class Test_Meta_Box extends WP_UnitTestCase {
 		// Clean up.
 		unset(
 			$_POST[ Meta_Box::NONCE_NAME ],
-			$_POST['book_author'],
-			$_POST['book_isbn'],
-			$_POST['book_publication_year'],
-			$_POST['book_pages']
+			$_POST[ 'book_author' ],
+			$_POST[ 'book_isbn' ],
+			$_POST[ 'book_publication_year' ],
+			$_POST[ 'book_pages' ]
 		);
 	}
 
@@ -175,7 +175,7 @@ class Test_Meta_Box extends WP_UnitTestCase {
 		);
 
 		$_POST[ Meta_Box::NONCE_NAME ] = wp_create_nonce( Meta_Box::NONCE_ACTION );
-		$_POST['book_author']          = 'Unauthorized Author';
+		$_POST[ 'book_author' ]          = 'Unauthorized Author';
 
 		Meta_Box::save_meta_box( $post_id, get_post( $post_id ) );
 
@@ -183,7 +183,7 @@ class Test_Meta_Box extends WP_UnitTestCase {
 		$this->assertEmpty( get_post_meta( $post_id, '_book_author', true ) );
 
 		// Clean up.
-		unset( $_POST[ Meta_Box::NONCE_NAME ], $_POST['book_author'] );
+		unset( $_POST[ Meta_Box::NONCE_NAME ], $_POST[ 'book_author' ] );
 	}
 
 	/**
@@ -200,17 +200,17 @@ class Test_Meta_Box extends WP_UnitTestCase {
 		$_POST[ Meta_Box::NONCE_NAME ] = wp_create_nonce( Meta_Box::NONCE_ACTION );
 
 		// Test invalid year (too low).
-		$_POST['book_publication_year'] = '500';
+		$_POST[ 'book_publication_year' ] = '500';
 		Meta_Box::save_meta_box( $post_id, get_post( $post_id ) );
 		$this->assertEmpty( get_post_meta( $post_id, '_book_publication_year', true ) );
 
 		// Test valid year.
-		$_POST['book_publication_year'] = '2020';
+		$_POST[ 'book_publication_year' ] = '2020';
 		Meta_Box::save_meta_box( $post_id, get_post( $post_id ) );
 		$this->assertEquals( 2020, get_post_meta( $post_id, '_book_publication_year', true ) );
 
 		// Clean up.
-		unset( $_POST[ Meta_Box::NONCE_NAME ], $_POST['book_publication_year'] );
+		unset( $_POST[ Meta_Box::NONCE_NAME ], $_POST[ 'book_publication_year' ] );
 	}
 
 	/**
@@ -227,16 +227,16 @@ class Test_Meta_Box extends WP_UnitTestCase {
 		$_POST[ Meta_Box::NONCE_NAME ] = wp_create_nonce( Meta_Box::NONCE_ACTION );
 
 		// Test invalid pages (zero).
-		$_POST['book_pages'] = '0';
+		$_POST[ 'book_pages' ] = '0';
 		Meta_Box::save_meta_box( $post_id, get_post( $post_id ) );
 		$this->assertEmpty( get_post_meta( $post_id, '_book_pages', true ) );
 
 		// Test valid pages.
-		$_POST['book_pages'] = '200';
+		$_POST[ 'book_pages' ] = '200';
 		Meta_Box::save_meta_box( $post_id, get_post( $post_id ) );
 		$this->assertEquals( 200, get_post_meta( $post_id, '_book_pages', true ) );
 
 		// Clean up.
-		unset( $_POST[ Meta_Box::NONCE_NAME ], $_POST['book_pages'] );
+		unset( $_POST[ Meta_Box::NONCE_NAME ], $_POST[ 'book_pages' ] );
 	}
 }

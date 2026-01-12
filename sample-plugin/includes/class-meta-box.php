@@ -77,7 +77,7 @@ class Meta_Box {
 	public static function is_registered() {
 		global $wp_meta_boxes;
 
-		return isset( $wp_meta_boxes[ Book_CPT::POST_TYPE ]['normal']['high'][ self::META_BOX_ID ] );
+		return isset( $wp_meta_boxes[ Book_CPT::POST_TYPE ][ 'normal' ][ 'high' ][ self::META_BOX_ID ] );
 	}
 
 	/**
@@ -90,10 +90,10 @@ class Meta_Box {
 		wp_nonce_field( self::NONCE_ACTION, self::NONCE_NAME );
 
 		// Get existing values.
-		$author           = get_post_meta( $post->ID, self::META_KEYS['author'], true );
-		$isbn             = get_post_meta( $post->ID, self::META_KEYS['isbn'], true );
-		$publication_year = get_post_meta( $post->ID, self::META_KEYS['publication_year'], true );
-		$pages            = get_post_meta( $post->ID, self::META_KEYS['pages'], true );
+		$author           = get_post_meta( $post->ID, self::META_KEYS[ 'author' ], true );
+		$isbn             = get_post_meta( $post->ID, self::META_KEYS[ 'isbn' ], true );
+		$publication_year = get_post_meta( $post->ID, self::META_KEYS[ 'publication_year' ], true );
+		$pages            = get_post_meta( $post->ID, self::META_KEYS[ 'pages' ], true );
 		?>
 		<table class="form-table">
 			<tr>
@@ -101,13 +101,8 @@ class Meta_Box {
 					<label for="book_author"><?php esc_html_e( 'Author', 'sample-plugin' ); ?></label>
 				</th>
 				<td>
-					<input
-						type="text"
-						id="book_author"
-						name="book_author"
-						value="<?php echo esc_attr( $author ); ?>"
-						class="regular-text"
-					/>
+					<input type="text" id="book_author" name="book_author" value="<?php echo esc_attr( $author ); ?>"
+						class="regular-text" />
 				</td>
 			</tr>
 			<tr>
@@ -115,14 +110,8 @@ class Meta_Box {
 					<label for="book_isbn"><?php esc_html_e( 'ISBN', 'sample-plugin' ); ?></label>
 				</th>
 				<td>
-					<input
-						type="text"
-						id="book_isbn"
-						name="book_isbn"
-						value="<?php echo esc_attr( $isbn ); ?>"
-						class="regular-text"
-						placeholder="978-0-000-00000-0"
-					/>
+					<input type="text" id="book_isbn" name="book_isbn" value="<?php echo esc_attr( $isbn ); ?>"
+						class="regular-text" placeholder="978-0-000-00000-0" />
 				</td>
 			</tr>
 			<tr>
@@ -130,15 +119,9 @@ class Meta_Box {
 					<label for="book_publication_year"><?php esc_html_e( 'Publication Year', 'sample-plugin' ); ?></label>
 				</th>
 				<td>
-					<input
-						type="number"
-						id="book_publication_year"
-						name="book_publication_year"
-						value="<?php echo esc_attr( $publication_year ); ?>"
-						class="small-text"
-						min="1000"
-						max="<?php echo esc_attr( gmdate( 'Y' ) + 1 ); ?>"
-					/>
+					<input type="number" id="book_publication_year" name="book_publication_year"
+						value="<?php echo esc_attr( $publication_year ); ?>" class="small-text" min="1000"
+						max="<?php echo esc_attr( gmdate( 'Y' ) + 1 ); ?>" />
 				</td>
 			</tr>
 			<tr>
@@ -146,14 +129,8 @@ class Meta_Box {
 					<label for="book_pages"><?php esc_html_e( 'Number of Pages', 'sample-plugin' ); ?></label>
 				</th>
 				<td>
-					<input
-						type="number"
-						id="book_pages"
-						name="book_pages"
-						value="<?php echo esc_attr( $pages ); ?>"
-						class="small-text"
-						min="1"
-					/>
+					<input type="number" id="book_pages" name="book_pages" value="<?php echo esc_attr( $pages ); ?>"
+						class="small-text" min="1" />
 				</td>
 			</tr>
 		</table>
@@ -187,34 +164,34 @@ class Meta_Box {
 		}
 
 		// Save author.
-		if ( isset( $_POST['book_author'] ) ) {
-			$author = sanitize_text_field( wp_unslash( $_POST['book_author'] ) );
-			update_post_meta( $post_id, self::META_KEYS['author'], $author );
+		if ( isset( $_POST[ 'book_author' ] ) ) {
+			$author = sanitize_text_field( wp_unslash( $_POST[ 'book_author' ] ) );
+			update_post_meta( $post_id, self::META_KEYS[ 'author' ], $author );
 		}
 
 		// Save ISBN.
-		if ( isset( $_POST['book_isbn'] ) ) {
-			$isbn = sanitize_text_field( wp_unslash( $_POST['book_isbn'] ) );
-			update_post_meta( $post_id, self::META_KEYS['isbn'], $isbn );
+		if ( isset( $_POST[ 'book_isbn' ] ) ) {
+			$isbn = sanitize_text_field( wp_unslash( $_POST[ 'book_isbn' ] ) );
+			update_post_meta( $post_id, self::META_KEYS[ 'isbn' ], $isbn );
 		}
 
 		// Save publication year.
-		if ( isset( $_POST['book_publication_year'] ) ) {
-			$year = absint( $_POST['book_publication_year'] );
+		if ( isset( $_POST[ 'book_publication_year' ] ) ) {
+			$year = absint( $_POST[ 'book_publication_year' ] );
 			if ( $year >= 1000 && $year <= ( (int) gmdate( 'Y' ) + 1 ) ) {
-				update_post_meta( $post_id, self::META_KEYS['publication_year'], $year );
+				update_post_meta( $post_id, self::META_KEYS[ 'publication_year' ], $year );
 			} else {
-				delete_post_meta( $post_id, self::META_KEYS['publication_year'] );
+				delete_post_meta( $post_id, self::META_KEYS[ 'publication_year' ] );
 			}
 		}
 
 		// Save pages.
-		if ( isset( $_POST['book_pages'] ) ) {
-			$pages = absint( $_POST['book_pages'] );
+		if ( isset( $_POST[ 'book_pages' ] ) ) {
+			$pages = absint( $_POST[ 'book_pages' ] );
 			if ( $pages > 0 ) {
-				update_post_meta( $post_id, self::META_KEYS['pages'], $pages );
+				update_post_meta( $post_id, self::META_KEYS[ 'pages' ], $pages );
 			} else {
-				delete_post_meta( $post_id, self::META_KEYS['pages'] );
+				delete_post_meta( $post_id, self::META_KEYS[ 'pages' ] );
 			}
 		}
 	}

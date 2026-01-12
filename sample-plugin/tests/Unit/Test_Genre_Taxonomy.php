@@ -96,7 +96,7 @@ class Test_Genre_Taxonomy extends WP_UnitTestCase {
 		$terms = wp_get_object_terms( $post_id, 'genre' );
 
 		$this->assertCount( 1, $terms );
-		$this->assertSame( 'Science Fiction', $terms[0]->name );
+		$this->assertSame( 'Science Fiction', $terms[ 0 ]->name );
 	}
 
 	/**

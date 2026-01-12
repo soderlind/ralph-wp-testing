@@ -130,23 +130,23 @@ class Settings {
 		$sanitized = array();
 
 		// Sanitize enable_feature.
-		$sanitized['enable_feature'] = isset( $input['enable_feature'] ) && $input['enable_feature'] ? true : false;
+		$sanitized[ 'enable_feature' ] = isset( $input[ 'enable_feature' ] ) && $input[ 'enable_feature' ] ? true : false;
 
 		// Sanitize books_per_page.
-		$sanitized['books_per_page'] = isset( $input['books_per_page'] )
-			? absint( $input['books_per_page'] )
-			: self::DEFAULTS['books_per_page'];
+		$sanitized[ 'books_per_page' ] = isset( $input[ 'books_per_page' ] )
+			? absint( $input[ 'books_per_page' ] )
+			: self::DEFAULTS[ 'books_per_page' ];
 
 		// Ensure books_per_page is within reasonable bounds.
-		if ( $sanitized['books_per_page'] < 1 ) {
-			$sanitized['books_per_page'] = 1;
+		if ( $sanitized[ 'books_per_page' ] < 1 ) {
+			$sanitized[ 'books_per_page' ] = 1;
 		}
-		if ( $sanitized['books_per_page'] > 100 ) {
-			$sanitized['books_per_page'] = 100;
+		if ( $sanitized[ 'books_per_page' ] > 100 ) {
+			$sanitized[ 'books_per_page' ] = 100;
 		}
 
 		// Sanitize show_author_info.
-		$sanitized['show_author_info'] = isset( $input['show_author_info'] ) && $input['show_author_info'] ? true : false;
+		$sanitized[ 'show_author_info' ] = isset( $input[ 'show_author_info' ] ) && $input[ 'show_author_info' ] ? true : false;
 
 		return $sanitized;
 	}
@@ -197,16 +197,11 @@ class Settings {
 	 */
 	public static function render_checkbox_field( $args ) {
 		$options = self::get_options();
-		$field   = $args['field'];
+		$field   = $args[ 'field' ];
 		$value   = isset( $options[ $field ] ) ? $options[ $field ] : false;
 		?>
-		<input
-			type="checkbox"
-			id="<?php echo esc_attr( $field ); ?>"
-			name="<?php echo esc_attr( self::OPTION_NAME . '[' . $field . ']' ); ?>"
-			value="1"
-			<?php checked( $value, true ); ?>
-		/>
+		<input type="checkbox" id="<?php echo esc_attr( $field ); ?>"
+			name="<?php echo esc_attr( self::OPTION_NAME . '[' . $field . ']' ); ?>" value="1" <?php checked( $value, true ); ?> />
 		<?php
 	}
 
@@ -217,18 +212,12 @@ class Settings {
 	 */
 	public static function render_number_field( $args ) {
 		$options = self::get_options();
-		$field   = $args['field'];
+		$field   = $args[ 'field' ];
 		$value   = isset( $options[ $field ] ) ? $options[ $field ] : self::DEFAULTS[ $field ];
 		?>
-		<input
-			type="number"
-			id="<?php echo esc_attr( $field ); ?>"
-			name="<?php echo esc_attr( self::OPTION_NAME . '[' . $field . ']' ); ?>"
-			value="<?php echo esc_attr( $value ); ?>"
-			min="1"
-			max="100"
-			step="1"
-		/>
+		<input type="number" id="<?php echo esc_attr( $field ); ?>"
+			name="<?php echo esc_attr( self::OPTION_NAME . '[' . $field . ']' ); ?>" value="<?php echo esc_attr( $value ); ?>"
+			min="1" max="100" step="1" />
 		<?php
 	}
 }

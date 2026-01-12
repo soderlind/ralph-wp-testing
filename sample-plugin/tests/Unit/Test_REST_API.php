@@ -40,7 +40,7 @@ class Test_REST_API extends WP_UnitTestCase {
 		// Set up REST server.
 		global $wp_rest_server;
 		$this->server = $wp_rest_server = new \WP_REST_Server();
-		
+
 		// Register routes properly via the rest_api_init hook.
 		do_action( 'rest_api_init' );
 	}
@@ -115,10 +115,10 @@ class Test_REST_API extends WP_UnitTestCase {
 		$data     = $response->get_data();
 
 		$this->assertCount( 1, $data );
-		$this->assertSame( $post_id, $data[0]['id'] );
-		$this->assertSame( 'Test Book', $data[0]['title'] );
-		$this->assertSame( 'Test Author', $data[0]['author'] );
-		$this->assertSame( '123-456-789', $data[0]['isbn'] );
+		$this->assertSame( $post_id, $data[ 0 ][ 'id' ] );
+		$this->assertSame( 'Test Book', $data[ 0 ][ 'title' ] );
+		$this->assertSame( 'Test Author', $data[ 0 ][ 'author' ] );
+		$this->assertSame( '123-456-789', $data[ 0 ][ 'isbn' ] );
 	}
 
 	/**
@@ -137,7 +137,7 @@ class Test_REST_API extends WP_UnitTestCase {
 		$response = $this->server->dispatch( $request );
 
 		$this->assertSame( 200, $response->get_status() );
-		$this->assertSame( 'Single Book', $response->get_data()['title'] );
+		$this->assertSame( 'Single Book', $response->get_data()[ 'title' ] );
 	}
 
 	/**
@@ -196,9 +196,9 @@ class Test_REST_API extends WP_UnitTestCase {
 		$this->assertSame( 201, $response->get_status() );
 
 		$data = $response->get_data();
-		$this->assertSame( 'New Book', $data['title'] );
-		$this->assertSame( 'New Author', $data['author'] );
-		$this->assertSame( '000-000-000', $data['isbn'] );
+		$this->assertSame( 'New Book', $data[ 'title' ] );
+		$this->assertSame( 'New Author', $data[ 'author' ] );
+		$this->assertSame( '000-000-000', $data[ 'isbn' ] );
 	}
 
 	/**
@@ -218,8 +218,8 @@ class Test_REST_API extends WP_UnitTestCase {
 
 		$response = $this->server->dispatch( $request );
 
-		$this->assertEquals( 15, $response->get_headers()['X-WP-Total'] );
-		$this->assertEquals( 3, $response->get_headers()['X-WP-TotalPages'] );
+		$this->assertEquals( 15, $response->get_headers()[ 'X-WP-Total' ] );
+		$this->assertEquals( 3, $response->get_headers()[ 'X-WP-TotalPages' ] );
 	}
 
 	/**
@@ -259,6 +259,6 @@ class Test_REST_API extends WP_UnitTestCase {
 
 		$this->assertSame( 200, $response->get_status() );
 		$this->assertCount( 1, $response->get_data() );
-		$this->assertSame( $post_id_1, $response->get_data()[0]['id'] );
+		$this->assertSame( $post_id_1, $response->get_data()[ 0 ][ 'id' ] );
 	}
 }

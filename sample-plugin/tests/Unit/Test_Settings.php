@@ -46,9 +46,9 @@ class Test_Settings extends WP_UnitTestCase {
 	public function test_get_options_returns_defaults() {
 		$options = Settings::get_options();
 
-		$this->assertTrue( $options['enable_feature'] );
-		$this->assertSame( 10, $options['books_per_page'] );
-		$this->assertTrue( $options['show_author_info'] );
+		$this->assertTrue( $options[ 'enable_feature' ] );
+		$this->assertSame( 10, $options[ 'books_per_page' ] );
+		$this->assertTrue( $options[ 'show_author_info' ] );
 	}
 
 	/**
@@ -65,9 +65,9 @@ class Test_Settings extends WP_UnitTestCase {
 
 		$options = Settings::get_options();
 
-		$this->assertFalse( $options['enable_feature'] );
-		$this->assertSame( 25, $options['books_per_page'] );
-		$this->assertFalse( $options['show_author_info'] );
+		$this->assertFalse( $options[ 'enable_feature' ] );
+		$this->assertSame( 25, $options[ 'books_per_page' ] );
+		$this->assertFalse( $options[ 'show_author_info' ] );
 	}
 
 	/**
@@ -82,9 +82,9 @@ class Test_Settings extends WP_UnitTestCase {
 
 		$sanitized = Settings::sanitize_options( $dirty_input );
 
-		$this->assertTrue( $sanitized['enable_feature'] );
-		$this->assertSame( 50, $sanitized['books_per_page'] );
-		$this->assertTrue( $sanitized['show_author_info'] );
+		$this->assertTrue( $sanitized[ 'enable_feature' ] );
+		$this->assertSame( 50, $sanitized[ 'books_per_page' ] );
+		$this->assertTrue( $sanitized[ 'show_author_info' ] );
 	}
 
 	/**
@@ -94,12 +94,12 @@ class Test_Settings extends WP_UnitTestCase {
 		// Test minimum bound.
 		$input     = array( 'books_per_page' => 0 );
 		$sanitized = Settings::sanitize_options( $input );
-		$this->assertSame( 1, $sanitized['books_per_page'] );
+		$this->assertSame( 1, $sanitized[ 'books_per_page' ] );
 
 		// Test maximum bound.
 		$input     = array( 'books_per_page' => 500 );
 		$sanitized = Settings::sanitize_options( $input );
-		$this->assertSame( 100, $sanitized['books_per_page'] );
+		$this->assertSame( 100, $sanitized[ 'books_per_page' ] );
 	}
 
 	/**
@@ -113,8 +113,8 @@ class Test_Settings extends WP_UnitTestCase {
 
 		$sanitized = Settings::sanitize_options( $input );
 
-		$this->assertFalse( $sanitized['enable_feature'] );
-		$this->assertFalse( $sanitized['show_author_info'] );
+		$this->assertFalse( $sanitized[ 'enable_feature' ] );
+		$this->assertFalse( $sanitized[ 'show_author_info' ] );
 	}
 
 	/**

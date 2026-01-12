@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+sample-plugin/vendor/
+
+# wp-env
+.wp-env-home/
+
+# Build artifacts
+coverage/
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Ralph working files
+progress.txt
+worktrees/

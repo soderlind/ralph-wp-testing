@@ -34,7 +34,7 @@ class REST_API {
 	public static function register_routes() {
 		// GET /sample-plugin/v1/books - List all books.
 		register_rest_route(
-			self::NAMESPACE,
+			self::NAMESPACE ,
 			'/books',
 			array(
 				array(
@@ -54,7 +54,7 @@ class REST_API {
 
 		// GET /sample-plugin/v1/books/{id} - Get a single book.
 		register_rest_route(
-			self::NAMESPACE,
+			self::NAMESPACE ,
 			'/books/(?P<id>\d+)',
 			array(
 				array(
@@ -141,10 +141,10 @@ class REST_API {
 				'sanitize_callback' => 'sanitize_text_field',
 			),
 			'genre'   => array(
-				'description'       => __( 'Genre term IDs to assign.', 'sample-plugin' ),
-				'type'              => 'array',
-				'items'             => array( 'type' => 'integer' ),
-				'default'           => array(),
+				'description' => __( 'Genre term IDs to assign.', 'sample-plugin' ),
+				'type'        => 'array',
+				'items'       => array( 'type' => 'integer' ),
+				'default'     => array(),
 			),
 		);
 	}
@@ -192,7 +192,7 @@ class REST_API {
 		// Filter by genre if provided.
 		$genre = $request->get_param( 'genre' );
 		if ( ! empty( $genre ) ) {
-			$args['tax_query'] = array(
+			$args[ 'tax_query' ] = array(
 				array(
 					'taxonomy' => Genre_Taxonomy::TAXONOMY,
 					'field'    => 'slug',
