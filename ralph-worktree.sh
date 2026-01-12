@@ -3,7 +3,7 @@
 # ralph-worktree.sh - Run Ralph in a git worktree for isolated testing
 #
 # This script creates a worktree, runs Ralph tests, and keeps the main branch clean.
-# Usage: ./ralph-worktree.sh [worktree-name]
+# Usage: ./ralph-worktree.sh [worktree-name] [iterations]
 #
 
 set -e
@@ -11,6 +11,12 @@ set -e
 WORKTREE_NAME="${1:-ralph-testing}"
 WORKTREE_PATH="../${WORKTREE_NAME}"
 BRANCH_NAME="ralph/${WORKTREE_NAME}"
+
+# Ralph configuration
+RALPH_PROMPT="prompts/wordpress-plugin-agent.txt"
+RALPH_PRD="plans/prd.json"
+RALPH_PROFILE="dev"
+RALPH_ITERATIONS="${2:-10}"
 
 # Colors for output
 RED='\033[0;31m'
@@ -25,6 +31,13 @@ echo "=========================="
 if ! git rev-parse --git-dir > /dev/null 2>&1; then
     echo -e "${RED}Error: Not in a git repository${NC}"
     exit 1
+fi
+
+# Stop wp-env in main project to free ports
+MAIN_PROJECT_DIR="$(pwd)"
+if [ -f ".wp-env.json" ]; then
+    echo -e "${YELLOW}Stopping wp-env in main project...${NC}"
+    npm run env:stop 2>/dev/null || true
 fi
 
 # Check if worktree already exists
@@ -55,7 +68,7 @@ npm run env:start
 
 # Run Ralph
 echo -e "${GREEN}Starting Ralph...${NC}"
-./ralph.sh
+./ralph.sh --prompt "$RALPH_PROMPT" --prd "$RALPH_PRD" --allow-profile "$RALPH_PROFILE" "$RALPH_ITERATIONS"
 
 echo ""
 echo -e "${GREEN}✅ Ralph completed in worktree${NC}"
