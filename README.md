@@ -17,6 +17,13 @@ This project demonstrates how to set up comprehensive WordPress plugin testing u
 ralph-wp-testing/
 ├── .wp-env.json                     # wp-env Docker configuration
 ├── package.json                     # npm scripts for wp-env
+├── ralph.sh                         # Main Ralph loop
+├── ralph-once.sh                    # Single Ralph iteration
+├── ralph-worktree.sh                # Run Ralph in git worktree
+├── ralph-stop.sh                    # Stop Ralph and cleanup
+├── progress.txt                     # Ralph progress tracking
+├── prompts/
+│   └── wp-testing-agent.txt         # Ralph prompt for this project
 ├── plans/
 │   └── prd.json                     # Ralph work items (8 items)
 ├── sample-plugin/
@@ -83,15 +90,39 @@ npm test
 
 Ralph is a Copilot CLI wrapper that iteratively implements features from a PRD (Product Requirements Document).
 
-```bash
-# Clone Ralph (if not already done)
-git clone https://github.com/soderlind/ralph /path/to/ralph
+### Ralph Scripts
 
-# Run Ralph with the PRD
-cd /path/to/ralph
-./ralph.sh --prompt prompts/wordpress-plugin-agent.txt \
-  --prd /path/to/ralph-wp-testing/plans/prd.json \
-  --allow-profile safe 10
+This project includes Ralph scripts for easy execution:
+
+| Script | Description |
+|--------|-------------|
+| `./ralph-worktree.sh` | Run Ralph in an isolated git worktree |
+| `./ralph-stop.sh` | Stop Ralph and clean up worktree |
+| `./ralph.sh` | Main Ralph loop (used by worktree script) |
+| `./ralph-once.sh` | Single Ralph iteration |
+
+### Quick Start with Ralph
+
+```bash
+# Run Ralph in a worktree (recommended)
+./ralph-worktree.sh
+
+# Or with custom worktree name and iterations
+./ralph-worktree.sh my-feature 5
+
+# Stop Ralph and optionally remove worktree
+./ralph-stop.sh
+```
+
+The worktree approach keeps your main branch clean while Ralph works.
+
+### Manual Ralph Execution
+
+```bash
+# Run Ralph directly
+./ralph.sh --prompt prompts/wp-testing-agent.txt \
+  --prd plans/prd.json \
+  --allow-profile dev 10
 ```
 
 ### PRD Work Items
